@@ -1,0 +1,4 @@
+../Modules/Src/Usb_Cdc.c:26:6:Usb_RxPush	24	static
+../Modules/Src/Usb_Cdc.c:40:9:Usb_ReadByte	16	static
+../Modules/Src/Usb_Cdc.c:55:6:Usb_TxPump	16	static
+../Modules/Src/Usb_Cdc.c:76:6:Usb_Write	24	static

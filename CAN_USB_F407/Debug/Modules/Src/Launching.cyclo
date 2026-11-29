@@ -1,0 +1,6 @@
+../Modules/Src/Launching.c:26:13:Bridge_Init	1
+../Modules/Src/Launching.c:34:13:Bridge_Update	2
+../Modules/Src/Launching.c:53:6:Launch_Init	1
+../Modules/Src/Launching.c:62:6:Launch_Handler	1
+../Modules/Src/Launching.c:73:13:Launch_Periodic	2
+../Modules/Src/Launching.c:91:13:Led_Update	9

@@ -1,0 +1,13 @@
+../Modules/Src/Can_Message.c:17:6:CAN_MessageInit	8	static
+../Modules/Src/Can_Message.c:27:17:MakeTxId	16	static
+../Modules/Src/Can_Message.c:33:16:IsPeerAddress	16	static
+../Modules/Src/Can_Message.c:41:13:PutU16	16	static
+../Modules/Src/Can_Message.c:47:13:PutU32	16	static
+../Modules/Src/Can_Message.c:59:6:CAN_RxHandler	16	static
+../Modules/Src/Can_Message.c:71:13:ParseP2PMessage	24	static
+../Modules/Src/Can_Message.c:115:13:ParseBroadcastMessage	16	static
+../Modules/Src/Can_Message.c:145:6:CAN_SendACK	24	static
+../Modules/Src/Can_Message.c:158:13:SendPingReply	32	static
+../Modules/Src/Can_Message.c:175:6:CAN_SendHeartbeat	16	static
+../Modules/Src/Can_Message.c:189:6:CAN_SendUptime	16	static
+../Modules/Src/Can_Message.c:198:6:CAN_SendInfo	24	static
