@@ -325,6 +325,56 @@ Gelen frame'leri okumak için iletişim penceresinde **ASCII** görünümünü s
 
 > Docklight'ın değerlendirme (Eval) sürümü projeyi **kaydedemez**, ama hazır `.ptp` dosyasını açabilir.
 
+### 7.1 Gelen satırları okuma
+
+Her satır hattan yakalanmış bir CAN frame'idir:
+
+```
+T  1CD00061  4  01 D5 73 01  <CR>
+│  │         │  └────────── veri (DLC kadar byte)
+│  │         └──────────── DLC: veri uzunluğu
+│  └────────────────────── 29-bit ID: 1C öncelik · D0 PGN · 00 hedef · 61 kaynak
+└───────────────────────── T = extended ID'li data frame (standart ID'de t + 3 hex)
+```
+
+| ID | Anlamı |
+|---|---|
+| `1CD00061` / `1CD00062` | Heartbeat — Düğüm 1 / Düğüm 2 |
+| `1CD10061` / `1CD10062` | Uptime — Düğüm 1 / Düğüm 2 |
+
+**Örnek akış** (iki düğüm hatta, 500 kbit/s):
+
+```
+T1CD0006240273D401
+T1CD00061401D57301
+T1CD00061401D67301
+T1CD0006240274D601
+T1CD00061401D77401
+T1CD0006240275D701
+T1CD00061401D87501
+T1CD100612026C
+T1CD100622026C
+```
+
+| Satır | Düğüm | Mesaj | Çözüm |
+|---|---|---|---|
+| `T1CD00062 4 02 73 D4 01` | 2 | Heartbeat | sayaç `73` (115) · Düğüm 1'den son duyduğu `D4` (212) · durum `01` |
+| `T1CD00061 4 01 D5 73 01` | 1 | Heartbeat | sayaç `D5` (213) · Düğüm 2'den son duyduğu `73` (115) · durum `01` |
+| `T1CD00061 4 01 D6 73 01` | 1 | Heartbeat | sayaç `D6` (214) · Düğüm 2'den son duyduğu `73` |
+| `T1CD00062 4 02 74 D6 01` | 2 | Heartbeat | sayaç `74` (116) · Düğüm 1'den son duyduğu `D6` |
+| `T1CD00061 4 01 D7 74 01` | 1 | Heartbeat | sayaç `D7` (215) · Düğüm 2'den son duyduğu `74` |
+| `T1CD10061 2 026C` | 1 | Uptime | `0x026C` = 620 s |
+| `T1CD10062 2 026C` | 2 | Uptime | `0x026C` = 620 s |
+
+**Bu akıştan okunanlar:**
+
+- **Düğümler birbirini duyuyor:** Düğüm 1 `D6` gönderir, Düğüm 2'nin sonraki heartbeat'inde "son duyduğu" alanı `D6` olur; ters yönde `74` → `74`. Durum byte'ı `01` (karşı düğüm duyuluyor, hata yok).
+- **Frame kaybı yok:** sayaçlar atlamadan artar (`D5 → D6 → D7 …`, `73 → 74 → 75 …`); `FF`'ten sonra `00`'a döner.
+- **Periyotlar doğru:** aynı sürede Düğüm 1'in sayacı ~1,4 kat fazla artar (700 ms / 500 ms). Düğüm 1 daha sık
+  konuştuğu için arka arkaya iki mesajında "son duyduğu" değer aynı kalabilir (`D5 73`, `D6 73`).
+- **Uptime** 2 s'de bir gelir ve 2 artar (`026C → 026E → 0270`). İki düğümün değeri aynıysa kartlar aynı anda enerjilenmiştir.
+- Durum byte'ında `04` (CAN hata uyarısı) veya `08` (bus-off) görülürse hatta sorun vardır (bölüm 9).
+
 ---
 
 ## 8. Yazılım Yükleme
