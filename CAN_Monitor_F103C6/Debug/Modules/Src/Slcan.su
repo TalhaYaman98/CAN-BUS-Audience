@@ -1,0 +1,10 @@
+../Modules/Src/Slcan.c:28:6:Slcan_Init	4	static
+../Modules/Src/Slcan.c:38:6:Slcan_Task	16	static
+../Modules/Src/Slcan.c:61:13:ParseLine	24	static
+../Modules/Src/Slcan.c:141:16:ParseFrame	40	static
+../Modules/Src/Slcan.c:181:15:HexValue	16	static
+../Modules/Src/Slcan.c:189:16:ParseHex	32	static
+../Modules/Src/Slcan.c:204:13:ReplyOk	16	static
+../Modules/Src/Slcan.c:210:13:ReplyError	16	static
+../Modules/Src/Slcan.c:217:13:SendFlags	16	static
+../Modules/Src/Slcan.c:246:6:CAN_RxHandler	56	static

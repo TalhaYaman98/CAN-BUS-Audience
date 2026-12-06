@@ -1,0 +1,14 @@
+../Modules/Src/Can_Bx.c:28:13:CAN_FilterAcceptAll	2
+../Modules/Src/Can_Bx.c:50:13:CAN_RingsReset	1
+../Modules/Src/Can_Bx.c:68:9:CAN_BusOpen	14
+../Modules/Src/Can_Bx.c:115:6:CAN_BusClose	2
+../Modules/Src/Can_Bx.c:148:6:CAN_TimingRead	9
+../Modules/Src/Can_Bx.c:186:9:CAN_Post	4
+../Modules/Src/Can_Bx.c:213:6:CAN_TxPump	9
+../Modules/Src/Can_Bx.c:241:13:CAN_RxRingPush	7
+../Modules/Src/Can_Bx.c:259:6:HAL_CAN_RxFifo0MsgPendingCallback	3
+../Modules/Src/Can_Bx.c:275:6:CAN_RxPump	3
+../Modules/Src/Can_Bx.c:295:13:CAN_RxHandler	1
+../Modules/Src/Can_Bx.c:308:6:CAN_ErrorMonitor	5
+../Modules/Src/Can_Bx.c:344:9:CAN_TakeLastError	3
+../Modules/Src/Can_Bx.c:353:6:HAL_CAN_ErrorCallback	1

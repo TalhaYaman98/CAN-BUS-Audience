@@ -1,0 +1,7 @@
+../Modules/Src/Launching.c:29:13:Bridge_Init	8	static
+../Modules/Src/Launching.c:37:13:Bridge_Update	4	static
+../Modules/Src/Launching.c:62:6:Launch_Init	8	static
+../Modules/Src/Launching.c:73:6:Launch_Handler	8	static
+../Modules/Src/Launching.c:86:13:Launch_Periodic	16	static
+../Modules/Src/Launching.c:99:13:Led_Write	16	static
+../Modules/Src/Launching.c:108:13:Led_Update	16	static

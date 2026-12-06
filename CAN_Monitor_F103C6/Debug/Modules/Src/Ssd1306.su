@@ -1,0 +1,6 @@
+../Modules/Src/Ssd1306.c:54:13:Ssd1306_Command	16	static
+../Modules/Src/Ssd1306.c:60:13:Ssd1306_SendPage	24	static
+../Modules/Src/Ssd1306.c:86:6:Ssd1306_Init	8	static
+../Modules/Src/Ssd1306.c:124:6:Ssd1306_ClearLine	24	static
+../Modules/Src/Ssd1306.c:141:6:Ssd1306_WriteLine	152	static
+../Modules/Src/Ssd1306.c:163:6:Ssd1306_Task	16	static

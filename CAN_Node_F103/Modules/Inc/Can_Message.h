@@ -16,10 +16,10 @@
  *  --- Docklight örnekleri (F407 çevirici 'O' modunda, PC adresi 0x02) ---
  *
  *      Gönderilen               Anlamı                      Cevap
- *      T1C80610203AABBCC        Düğüm 1'e ping              T1CD20061401AABBCC
- *      T1C816202026400          Düğüm 2 periyot = 100 ms    T1C12026228141
- *      T1C8261020101            Düğüm 1 LED sürekli yanık   T1C12026128241
- *      T1C89610200              Düğüm 1 bilgi sorgusu       T1CD900618...
+ *      T1C8061023AABBCC        Düğüm 1'e ping              T1CD20061401AABBCC
+ *      T1C81620226400          Düğüm 2 periyot = 100 ms    T1C12026228141
+ *      T1C826102101            Düğüm 1 LED sürekli yanık   T1C12026128241
+ *      T1C8961020              Düğüm 1 bilgi sorgusu       T1CD900618...
  *
  *      Heartbeat (Düğüm 1)  : T1CD000618 01 xxxxxxxx yy zzzz
  *      Uptime    (Düğüm 2)  : T1CD100624 xxxxxxxx

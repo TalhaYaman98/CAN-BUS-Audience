@@ -1,0 +1,9 @@
+../Modules/Src/Can_Auto.c:63:13:CanAuto_BuildOrder	16	static
+../Modules/Src/Can_Auto.c:77:13:CanAuto_TryCandidate	8	static
+../Modules/Src/Can_Auto.c:89:13:CanAuto_Next	8	static
+../Modules/Src/Can_Auto.c:104:13:CanAuto_Lock	8	static
+../Modules/Src/Can_Auto.c:118:6:CanAuto_Init	8	static
+../Modules/Src/Can_Auto.c:125:6:CanAuto_Start	8	static
+../Modules/Src/Can_Auto.c:136:6:CanAuto_Stop	4	static
+../Modules/Src/Can_Auto.c:141:6:CanAuto_Task	16	static
+../Modules/Src/Can_Auto.c:193:13:CanAuto_RateText	16	static

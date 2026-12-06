@@ -1,0 +1,14 @@
+../Modules/Src/Can_Bx.c:28:13:CAN_FilterAcceptAll	48	static
+../Modules/Src/Can_Bx.c:50:13:CAN_RingsReset	24	static,ignoring_inline_asm
+../Modules/Src/Can_Bx.c:68:9:CAN_BusOpen	16	static
+../Modules/Src/Can_Bx.c:115:6:CAN_BusClose	8	static
+../Modules/Src/Can_Bx.c:148:6:CAN_TimingRead	16	static,ignoring_inline_asm
+../Modules/Src/Can_Bx.c:186:9:CAN_Post	40	static,ignoring_inline_asm
+../Modules/Src/Can_Bx.c:213:6:CAN_TxPump	40	static
+../Modules/Src/Can_Bx.c:241:13:CAN_RxRingPush	24	static
+../Modules/Src/Can_Bx.c:259:6:HAL_CAN_RxFifo0MsgPendingCallback	56	static
+../Modules/Src/Can_Bx.c:275:6:CAN_RxPump	48	static,ignoring_inline_asm
+../Modules/Src/Can_Bx.c:295:13:CAN_RxHandler	16	static
+../Modules/Src/Can_Bx.c:308:6:CAN_ErrorMonitor	16	static
+../Modules/Src/Can_Bx.c:344:9:CAN_TakeLastError	16	static
+../Modules/Src/Can_Bx.c:353:6:HAL_CAN_ErrorCallback	16	static

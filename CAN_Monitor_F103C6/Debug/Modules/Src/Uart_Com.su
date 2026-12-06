@@ -1,0 +1,6 @@
+../Modules/Src/Uart_Com.c:19:6:Uart_Init	8	static
+../Modules/Src/Uart_Com.c:33:6:HAL_UART_RxCpltCallback	24	static
+../Modules/Src/Uart_Com.c:54:6:HAL_UART_ErrorCallback	16	static
+../Modules/Src/Uart_Com.c:62:9:Uart_ReadByte	16	static
+../Modules/Src/Uart_Com.c:77:6:Uart_TxPump	8	static
+../Modules/Src/Uart_Com.c:93:6:Uart_Write	16	static

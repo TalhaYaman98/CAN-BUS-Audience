@@ -1,0 +1,7 @@
+../Modules/Src/Display.c:29:16:PutText	3
+../Modules/Src/Display.c:39:16:PutDec	6
+../Modules/Src/Display.c:60:6:Display_Init	1
+../Modules/Src/Display.c:81:6:Display_LogFrame	9
+../Modules/Src/Display.c:124:13:Display_DrawStatus	8
+../Modules/Src/Display.c:162:13:Display_DrawLog	7
+../Modules/Src/Display.c:190:6:Display_Task	6

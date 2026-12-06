@@ -1,0 +1,6 @@
+../Modules/Src/Soft_I2c.c:22:13:I2c_Delay	16	static,ignoring_inline_asm
+../Modules/Src/Soft_I2c.c:29:13:I2c_Start	8	static
+../Modules/Src/Soft_I2c.c:39:13:I2c_Stop	8	static
+../Modules/Src/Soft_I2c.c:50:16:I2c_WriteByte	24	static
+../Modules/Src/Soft_I2c.c:73:6:SoftI2c_Init	8	static
+../Modules/Src/Soft_I2c.c:84:9:SoftI2c_Write	24	static
