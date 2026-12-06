@@ -46,7 +46,11 @@ extern CAN_HandleTypeDef hcan;                  // CubeMX tarafından üretilir
  *
  *  Alternatif (daha bol resenkronizasyon payı):  BS1 = 14, BS2 = 3, SJW = 3 -> %83,3
  */
-#define CAN_EXP_PRESCALER   4U                  // CubeMX: Prescaler
+/*
+ *  Grid_IO_Board ile aynı: 500 kbit/s. Hızı değiştirirken CubeMX'teki
+ *  Prescaler ile birlikte değiştirin (ör. 16 -> 125 kbit/s).
+ */
+#define CAN_EXP_PRESCALER   4U                  // CubeMX: Prescaler (500 kbit/s)
 #define CAN_EXP_BS1_TQ      15U                 // CubeMX: Time Quanta in Bit Segment 1
 #define CAN_EXP_BS2_TQ      2U                  // CubeMX: Time Quanta in Bit Segment 2
 #define CAN_EXP_SJW_TQ      2U                  // CubeMX: ReSynchronization Jump Width

@@ -1996,8 +1996,8 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c ./Modules/Src/Can_Message.o
  .debug_macro   0x00000000       0x4c ./Modules/Src/Can_Message.o
  .debug_macro   0x00000000       0x28 ./Modules/Src/Can_Message.o
- .debug_macro   0x00000000       0x58 ./Modules/Src/Can_Message.o
- .debug_macro   0x00000000       0x10 ./Modules/Src/Can_Message.o
+ .debug_macro   0x00000000       0x5e ./Modules/Src/Can_Message.o
+ .debug_macro   0x00000000       0x23 ./Modules/Src/Can_Message.o
  .debug_macro   0x00000000       0x61 ./Modules/Src/Can_Message.o
  .debug_macro   0x00000000       0x24 ./Modules/Src/Can_Message.o
  .debug_macro   0x00000000       0x43 ./Modules/Src/Can_Message.o
@@ -2111,7 +2111,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c ./Modules/Src/Launching.o
  .debug_macro   0x00000000       0x52 ./Modules/Src/Launching.o
  .debug_macro   0x00000000       0x28 ./Modules/Src/Launching.o
- .debug_macro   0x00000000       0x10 ./Modules/Src/Launching.o
+ .debug_macro   0x00000000       0x23 ./Modules/Src/Launching.o
  .debug_macro   0x00000000       0x61 ./Modules/Src/Launching.o
  .debug_macro   0x00000000       0x24 ./Modules/Src/Launching.o
  .debug_macro   0x00000000       0x43 ./Modules/Src/Launching.o
@@ -2499,7 +2499,7 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
                 0x08000000                g_pfnVectors
                 0x0800010c                        . = ALIGN (0x4)
 
-.text           0x0800010c     0x2db8
+.text           0x0800010c     0x2d80
                 0x0800010c                        . = ALIGN (0x4)
  *(.text)
  .text          0x0800010c       0x40 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
@@ -2772,143 +2772,143 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
                 0x0800274c       0x3c ./Modules/Src/Can_Message.o
  .text.IsPeerAddress
                 0x08002788       0x38 ./Modules/Src/Can_Message.o
- .text.PutU16   0x080027c0       0x2c ./Modules/Src/Can_Message.o
- .text.PutU32   0x080027ec       0x40 ./Modules/Src/Can_Message.o
+ .text.HeartbeatFlags
+                0x080027c0       0x64 ./Modules/Src/Can_Message.o
  .text.CAN_RxHandler
-                0x0800282c       0x50 ./Modules/Src/Can_Message.o
-                0x0800282c                CAN_RxHandler
+                0x08002824       0x50 ./Modules/Src/Can_Message.o
+                0x08002824                CAN_RxHandler
  .text.ParseP2PMessage
-                0x0800287c       0xe8 ./Modules/Src/Can_Message.o
+                0x08002874       0xe0 ./Modules/Src/Can_Message.o
  .text.ParseBroadcastMessage
-                0x08002964       0x74 ./Modules/Src/Can_Message.o
+                0x08002954       0x74 ./Modules/Src/Can_Message.o
  .text.CAN_SendACK
-                0x080029d8       0x36 ./Modules/Src/Can_Message.o
-                0x080029d8                CAN_SendACK
- *fill*         0x08002a0e        0x2 
+                0x080029c8       0x36 ./Modules/Src/Can_Message.o
+                0x080029c8                CAN_SendACK
+ *fill*         0x080029fe        0x2 
  .text.SendPingReply
-                0x08002a10       0x58 ./Modules/Src/Can_Message.o
+                0x08002a00       0x58 ./Modules/Src/Can_Message.o
  .text.CAN_SendHeartbeat
-                0x08002a68       0x5c ./Modules/Src/Can_Message.o
-                0x08002a68                CAN_SendHeartbeat
+                0x08002a58       0x4c ./Modules/Src/Can_Message.o
+                0x08002a58                CAN_SendHeartbeat
  .text.CAN_SendUptime
-                0x08002ac4       0x40 ./Modules/Src/Can_Message.o
-                0x08002ac4                CAN_SendUptime
+                0x08002aa4       0x54 ./Modules/Src/Can_Message.o
+                0x08002aa4                CAN_SendUptime
  .text.CAN_SendInfo
-                0x08002b04       0x80 ./Modules/Src/Can_Message.o
-                0x08002b04                CAN_SendInfo
+                0x08002af8       0x54 ./Modules/Src/Can_Message.o
+                0x08002af8                CAN_SendInfo
  .text.Node_Init
-                0x08002b84       0x28 ./Modules/Src/Launching.o
+                0x08002b4c       0x28 ./Modules/Src/Launching.o
  .text.Node_Update
-                0x08002bac       0x5c ./Modules/Src/Launching.o
+                0x08002b74       0x5c ./Modules/Src/Launching.o
  .text.Launch_Init
-                0x08002c08       0x58 ./Modules/Src/Launching.o
-                0x08002c08                Launch_Init
+                0x08002bd0       0x58 ./Modules/Src/Launching.o
+                0x08002bd0                Launch_Init
  .text.Launch_Handler
-                0x08002c60       0x1c ./Modules/Src/Launching.o
-                0x08002c60                Launch_Handler
+                0x08002c28       0x1c ./Modules/Src/Launching.o
+                0x08002c28                Launch_Handler
  .text.Launch_Periodic
-                0x08002c7c       0x6c ./Modules/Src/Launching.o
+                0x08002c44       0x6c ./Modules/Src/Launching.o
  .text.Led_Write
-                0x08002ce8       0x30 ./Modules/Src/Launching.o
+                0x08002cb0       0x30 ./Modules/Src/Launching.o
  .text.Led_Startup
-                0x08002d18       0x44 ./Modules/Src/Launching.o
+                0x08002ce0       0x44 ./Modules/Src/Launching.o
  .text.Led_Update
-                0x08002d5c       0x94 ./Modules/Src/Launching.o
+                0x08002d24       0x94 ./Modules/Src/Launching.o
  .text.NodeId_Read
-                0x08002df0       0x48 ./Modules/Src/Node_Id.o
-                0x08002df0                NodeId_Read
- .text.memset   0x08002e38       0x10 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
-                0x08002e38                memset
+                0x08002db8       0x48 ./Modules/Src/Node_Id.o
+                0x08002db8                NodeId_Read
+ .text.memset   0x08002e00       0x10 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
+                0x08002e00                memset
  .text.__libc_init_array
-                0x08002e48       0x48 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
-                0x08002e48                __libc_init_array
- .text.memcpy   0x08002e90       0x1c D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
-                0x08002e90                memcpy
+                0x08002e10       0x48 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
+                0x08002e10                __libc_init_array
+ .text.memcpy   0x08002e58       0x1c D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
+                0x08002e58                memcpy
  *(.glue_7)
- .glue_7        0x08002eac        0x0 linker stubs
+ .glue_7        0x08002e74        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08002eac        0x0 linker stubs
+ .glue_7t       0x08002e74        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08002eac        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+ .eh_frame      0x08002e74        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
  *(.init)
- .init          0x08002eac        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
-                0x08002eac                _init
- .init          0x08002eb0        0x8 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
+ .init          0x08002e74        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
+                0x08002e74                _init
+ .init          0x08002e78        0x8 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
  *(.fini)
- .fini          0x08002eb8        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
-                0x08002eb8                _fini
- .fini          0x08002ebc        0x8 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
-                0x08002ec4                        . = ALIGN (0x4)
-                0x08002ec4                        _etext = .
+ .fini          0x08002e80        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
+                0x08002e80                _fini
+ .fini          0x08002e84        0x8 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
+                0x08002e8c                        . = ALIGN (0x4)
+                0x08002e8c                        _etext = .
 
-.vfp11_veneer   0x08002ec4        0x0
- .vfp11_veneer  0x08002ec4        0x0 linker stubs
+.vfp11_veneer   0x08002e8c        0x0
+ .vfp11_veneer  0x08002e8c        0x0 linker stubs
 
-.v4_bx          0x08002ec4        0x0
- .v4_bx         0x08002ec4        0x0 linker stubs
+.v4_bx          0x08002e8c        0x0
+ .v4_bx         0x08002e8c        0x0 linker stubs
 
-.iplt           0x08002ec4        0x0
- .iplt          0x08002ec4        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+.iplt           0x08002e8c        0x0
+ .iplt          0x08002e8c        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.rodata         0x08002ec4       0x2c
-                0x08002ec4                        . = ALIGN (0x4)
+.rodata         0x08002e8c       0x2c
+                0x08002e8c                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.AHBPrescTable
-                0x08002ec4       0x10 ./Core/Src/system_stm32f1xx.o
-                0x08002ec4                AHBPrescTable
+                0x08002e8c       0x10 ./Core/Src/system_stm32f1xx.o
+                0x08002e8c                AHBPrescTable
  .rodata.APBPrescTable
-                0x08002ed4        0x8 ./Core/Src/system_stm32f1xx.o
-                0x08002ed4                APBPrescTable
+                0x08002e9c        0x8 ./Core/Src/system_stm32f1xx.o
+                0x08002e9c                APBPrescTable
  .rodata.aPLLMULFactorTable.1
-                0x08002edc       0x10 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+                0x08002ea4       0x10 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
  .rodata.aPredivFactorTable.0
-                0x08002eec        0x2 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
-                0x08002ef0                        . = ALIGN (0x4)
- *fill*         0x08002eee        0x2 
+                0x08002eb4        0x2 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+                0x08002eb8                        . = ALIGN (0x4)
+ *fill*         0x08002eb6        0x2 
 
-.ARM.extab      0x08002ef0        0x0
-                0x08002ef0                        . = ALIGN (0x4)
+.ARM.extab      0x08002eb8        0x0
+                0x08002eb8                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08002ef0                        . = ALIGN (0x4)
+                0x08002eb8                        . = ALIGN (0x4)
 
-.ARM            0x08002ef0        0x0
-                0x08002ef0                        . = ALIGN (0x4)
-                0x08002ef0                        __exidx_start = .
+.ARM            0x08002eb8        0x0
+                0x08002eb8                        . = ALIGN (0x4)
+                0x08002eb8                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08002ef0                        __exidx_end = .
-                0x08002ef0                        . = ALIGN (0x4)
+                0x08002eb8                        __exidx_end = .
+                0x08002eb8                        . = ALIGN (0x4)
 
-.preinit_array  0x08002ef0        0x0
-                0x08002ef0                        . = ALIGN (0x4)
-                0x08002ef0                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08002eb8        0x0
+                0x08002eb8                        . = ALIGN (0x4)
+                0x08002eb8                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08002ef0                        PROVIDE (__preinit_array_end = .)
-                0x08002ef0                        . = ALIGN (0x4)
+                0x08002eb8                        PROVIDE (__preinit_array_end = .)
+                0x08002eb8                        . = ALIGN (0x4)
 
-.init_array     0x08002ef0        0x4
-                0x08002ef0                        . = ALIGN (0x4)
-                0x08002ef0                        PROVIDE (__init_array_start = .)
+.init_array     0x08002eb8        0x4
+                0x08002eb8                        . = ALIGN (0x4)
+                0x08002eb8                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08002ef0        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
-                0x08002ef4                        PROVIDE (__init_array_end = .)
-                0x08002ef4                        . = ALIGN (0x4)
+ .init_array    0x08002eb8        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+                0x08002ebc                        PROVIDE (__init_array_end = .)
+                0x08002ebc                        . = ALIGN (0x4)
 
-.fini_array     0x08002ef4        0x4
-                0x08002ef4                        . = ALIGN (0x4)
+.fini_array     0x08002ebc        0x4
+                0x08002ebc                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08002ef4        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+ .fini_array    0x08002ebc        0x4 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08002ef8                        . = ALIGN (0x4)
-                0x08002ef8                        _sidata = LOADADDR (.data)
+                0x08002ec0                        . = ALIGN (0x4)
+                0x08002ec0                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x08002ef8        0x0
- .rel.iplt      0x08002ef8        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+.rel.dyn        0x08002ec0        0x0
+ .rel.iplt      0x08002ec0        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.data           0x20000000        0xc load address 0x08002ef8
+.data           0x20000000        0xc load address 0x08002ec0
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -2928,11 +2928,11 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  *fill*         0x20000009        0x3 
                 0x2000000c                        _edata = .
 
-.igot.plt       0x2000000c        0x0 load address 0x08002f04
+.igot.plt       0x2000000c        0x0 load address 0x08002ecc
  .igot.plt      0x2000000c        0x0 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
                 0x2000000c                        . = ALIGN (0x4)
 
-.bss            0x2000000c      0x2a4 load address 0x08002f04
+.bss            0x2000000c      0x2a0 load address 0x08002ecc
                 0x2000000c                        _sbss = .
                 0x2000000c                        __bss_start__ = _sbss
  *(.bss)
@@ -2957,26 +2957,27 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .bss.rx_head   0x20000278        0x1 ./Modules/Src/Can_Bx.o
  .bss.rx_tail   0x20000279        0x1 ./Modules/Src/Can_Bx.o
  *fill*         0x2000027a        0x2 
- .bss.node      0x2000027c       0x20 ./Modules/Src/Launching.o
+ .bss.node      0x2000027c       0x1c ./Modules/Src/Launching.o
                 0x2000027c                node
- .bss.hb_tick   0x2000029c        0x4 ./Modules/Src/Launching.o
+ .bss.hb_tick   0x20000298        0x4 ./Modules/Src/Launching.o
  .bss.uptime_tick
-                0x200002a0        0x4 ./Modules/Src/Launching.o
+                0x2000029c        0x4 ./Modules/Src/Launching.o
  .bss.monitor_tick
-                0x200002a4        0x4 ./Modules/Src/Launching.o
+                0x200002a0        0x4 ./Modules/Src/Launching.o
  .bss.blink_off_tick
-                0x200002a8        0x4 ./Modules/Src/Launching.o
- .bss.node_id   0x200002ac        0x3 ./Modules/Src/Node_Id.o
-                0x200002ac                node_id
+                0x200002a4        0x4 ./Modules/Src/Launching.o
+ .bss.node_id   0x200002a8        0x3 ./Modules/Src/Node_Id.o
+                0x200002a8                node_id
  *(COMMON)
-                0x200002b0                        . = ALIGN (0x4)
- *fill*         0x200002af        0x1 
-                0x200002b0                        _ebss = .
-                0x200002b0                        __bss_end__ = _ebss
+                0x200002ac                        . = ALIGN (0x4)
+ *fill*         0x200002ab        0x1 
+                0x200002ac                        _ebss = .
+                0x200002ac                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x200002b0      0x600 load address 0x08002f04
+                0x200002ac      0x604 load address 0x08002ecc
                 0x200002b0                        . = ALIGN (0x8)
+ *fill*         0x200002ac        0x4 
                 [!provide]                        PROVIDE (end = .)
                 0x200002b0                        PROVIDE (_end = .)
                 0x200004b0                        . = (. + _Min_Heap_Size)
@@ -3039,7 +3040,7 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
 LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libm.a
 LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp\libgcc.a
 
-.debug_info     0x00000000     0x62e4
+.debug_info     0x00000000     0x62dd
  .debug_info    0x00000000      0x8e1 ./Core/Src/main.o
  .debug_info    0x000008e1      0x8dd ./Core/Src/stm32f1xx_hal_msp.o
  .debug_info    0x000011be      0x521 ./Core/Src/stm32f1xx_it.o
@@ -3051,11 +3052,11 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_info    0x000039cf      0x5ab ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
  .debug_info    0x00003f7a      0x7d5 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
  .debug_info    0x0000474f      0xd9c ./Modules/Src/Can_Bx.o
- .debug_info    0x000054eb      0x6df ./Modules/Src/Can_Message.o
- .debug_info    0x00005bca      0x528 ./Modules/Src/Launching.o
- .debug_info    0x000060f2      0x1f2 ./Modules/Src/Node_Id.o
+ .debug_info    0x000054eb      0x6d8 ./Modules/Src/Can_Message.o
+ .debug_info    0x00005bc3      0x528 ./Modules/Src/Launching.o
+ .debug_info    0x000060eb      0x1f2 ./Modules/Src/Node_Id.o
 
-.debug_abbrev   0x00000000     0x1bb3
+.debug_abbrev   0x00000000     0x1b97
  .debug_abbrev  0x00000000      0x284 ./Core/Src/main.o
  .debug_abbrev  0x00000284      0x1e5 ./Core/Src/stm32f1xx_hal_msp.o
  .debug_abbrev  0x00000469      0x17c ./Core/Src/stm32f1xx_it.o
@@ -3067,11 +3068,11 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_abbrev  0x00000e5d      0x1ca ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
  .debug_abbrev  0x00001027      0x2b3 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
  .debug_abbrev  0x000012da      0x35c ./Modules/Src/Can_Bx.o
- .debug_abbrev  0x00001636      0x21e ./Modules/Src/Can_Message.o
- .debug_abbrev  0x00001854      0x21e ./Modules/Src/Launching.o
- .debug_abbrev  0x00001a72      0x141 ./Modules/Src/Node_Id.o
+ .debug_abbrev  0x00001636      0x202 ./Modules/Src/Can_Message.o
+ .debug_abbrev  0x00001838      0x21e ./Modules/Src/Launching.o
+ .debug_abbrev  0x00001a56      0x141 ./Modules/Src/Node_Id.o
 
-.debug_aranges  0x00000000      0x6b0
+.debug_aranges  0x00000000      0x6a8
  .debug_aranges
                 0x00000000       0x40 ./Core/Src/main.o
  .debug_aranges
@@ -3095,14 +3096,14 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_aranges
                 0x00000538       0x78 ./Modules/Src/Can_Bx.o
  .debug_aranges
-                0x000005b0       0x80 ./Modules/Src/Can_Message.o
+                0x000005b0       0x78 ./Modules/Src/Can_Message.o
  .debug_aranges
-                0x00000630       0x58 ./Modules/Src/Launching.o
+                0x00000628       0x58 ./Modules/Src/Launching.o
  .debug_aranges
-                0x00000688       0x28 ./Modules/Src/Node_Id.o
+                0x00000680       0x28 ./Modules/Src/Node_Id.o
 
 .debug_rnglists
-                0x00000000      0x4e5
+                0x00000000      0x4de
  .debug_rnglists
                 0x00000000       0x2d ./Core/Src/main.o
  .debug_rnglists
@@ -3126,13 +3127,13 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_rnglists
                 0x000003cb       0x66 ./Modules/Src/Can_Bx.o
  .debug_rnglists
-                0x00000431       0x5d ./Modules/Src/Can_Message.o
+                0x00000431       0x56 ./Modules/Src/Can_Message.o
  .debug_rnglists
-                0x0000048e       0x3e ./Modules/Src/Launching.o
+                0x00000487       0x3e ./Modules/Src/Launching.o
  .debug_rnglists
-                0x000004cc       0x19 ./Modules/Src/Node_Id.o
+                0x000004c5       0x19 ./Modules/Src/Node_Id.o
 
-.debug_macro    0x00000000    0x16b4f
+.debug_macro    0x00000000    0x16b6e
  .debug_macro   0x00000000      0x1d3 ./Core/Src/main.o
  .debug_macro   0x000001d3      0xacc ./Core/Src/main.o
  .debug_macro   0x00000c9f      0x215 ./Core/Src/main.o
@@ -3170,30 +3171,30 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_macro   0x0001508d      0x140 ./Core/Src/main.o
  .debug_macro   0x000151cd       0x83 ./Core/Src/main.o
  .debug_macro   0x00015250       0x1c ./Core/Src/main.o
- .debug_macro   0x0001526c       0x58 ./Core/Src/main.o
- .debug_macro   0x000152c4       0x52 ./Core/Src/main.o
- .debug_macro   0x00015316       0x28 ./Core/Src/main.o
- .debug_macro   0x0001533e       0x10 ./Core/Src/main.o
- .debug_macro   0x0001534e      0x19d ./Core/Src/stm32f1xx_hal_msp.o
- .debug_macro   0x000154eb      0x1a7 ./Core/Src/stm32f1xx_it.o
- .debug_macro   0x00015692      0x18e ./Core/Src/system_stm32f1xx.o
- .debug_macro   0x00015820      0x1b2 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
- .debug_macro   0x000159d2      0x19d ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.o
- .debug_macro   0x00015b6f      0x18e ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
- .debug_macro   0x00015cfd      0x1f9 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
- .debug_macro   0x00015ef6      0x1a0 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
- .debug_macro   0x00016096      0x27a ./Modules/Src/Can_Bx.o
- .debug_macro   0x00016310       0x4c ./Modules/Src/Can_Bx.o
- .debug_macro   0x0001635c       0x61 ./Modules/Src/Can_Bx.o
- .debug_macro   0x000163bd       0x10 ./Modules/Src/Can_Bx.o
- .debug_macro   0x000163cd       0x20 ./Modules/Src/Can_Bx.o
- .debug_macro   0x000163ed      0x29b ./Modules/Src/Can_Message.o
- .debug_macro   0x00016688      0x2a7 ./Modules/Src/Launching.o
- .debug_macro   0x0001692f       0x52 ./Modules/Src/Launching.o
- .debug_macro   0x00016981      0x1ac ./Modules/Src/Node_Id.o
- .debug_macro   0x00016b2d       0x22 ./Modules/Src/Node_Id.o
+ .debug_macro   0x0001526c       0x5e ./Core/Src/main.o
+ .debug_macro   0x000152ca       0x52 ./Core/Src/main.o
+ .debug_macro   0x0001531c       0x28 ./Core/Src/main.o
+ .debug_macro   0x00015344       0x23 ./Core/Src/main.o
+ .debug_macro   0x00015367      0x19d ./Core/Src/stm32f1xx_hal_msp.o
+ .debug_macro   0x00015504      0x1a7 ./Core/Src/stm32f1xx_it.o
+ .debug_macro   0x000156ab      0x18e ./Core/Src/system_stm32f1xx.o
+ .debug_macro   0x00015839      0x1b2 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
+ .debug_macro   0x000159eb      0x19d ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.o
+ .debug_macro   0x00015b88      0x18e ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
+ .debug_macro   0x00015d16      0x1f9 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
+ .debug_macro   0x00015f0f      0x1a0 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+ .debug_macro   0x000160af      0x27a ./Modules/Src/Can_Bx.o
+ .debug_macro   0x00016329       0x4c ./Modules/Src/Can_Bx.o
+ .debug_macro   0x00016375       0x61 ./Modules/Src/Can_Bx.o
+ .debug_macro   0x000163d6       0x10 ./Modules/Src/Can_Bx.o
+ .debug_macro   0x000163e6       0x20 ./Modules/Src/Can_Bx.o
+ .debug_macro   0x00016406      0x29b ./Modules/Src/Can_Message.o
+ .debug_macro   0x000166a1      0x2a7 ./Modules/Src/Launching.o
+ .debug_macro   0x00016948       0x58 ./Modules/Src/Launching.o
+ .debug_macro   0x000169a0      0x1ac ./Modules/Src/Node_Id.o
+ .debug_macro   0x00016b4c       0x22 ./Modules/Src/Node_Id.o
 
-.debug_line     0x00000000     0x8848
+.debug_line     0x00000000     0x884b
  .debug_line    0x00000000      0x7fc ./Core/Src/main.o
  .debug_line    0x000007fc      0x721 ./Core/Src/stm32f1xx_hal_msp.o
  .debug_line    0x00000f1d      0x7b9 ./Core/Src/stm32f1xx_it.o
@@ -3205,26 +3206,26 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_line    0x000044a8      0x9cf ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
  .debug_line    0x00004e77      0xe2b ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
  .debug_line    0x00005ca2      0xd5b ./Modules/Src/Can_Bx.o
- .debug_line    0x000069fd      0xc37 ./Modules/Src/Can_Message.o
- .debug_line    0x00007634      0xaf4 ./Modules/Src/Launching.o
- .debug_line    0x00008128      0x720 ./Modules/Src/Node_Id.o
+ .debug_line    0x000069fd      0xc3a ./Modules/Src/Can_Message.o
+ .debug_line    0x00007637      0xaf4 ./Modules/Src/Launching.o
+ .debug_line    0x0000812b      0x720 ./Modules/Src/Node_Id.o
 
-.debug_str      0x00000000    0x8221a
- .debug_str     0x00000000    0x8221a ./Core/Src/main.o
-                              0x7d83a (size before relaxing)
- .debug_str     0x0008221a    0x7d603 ./Core/Src/stm32f1xx_hal_msp.o
- .debug_str     0x0008221a    0x7d2da ./Core/Src/stm32f1xx_it.o
- .debug_str     0x0008221a    0x7cfa2 ./Core/Src/system_stm32f1xx.o
- .debug_str     0x0008221a       0x88 ./Core/Startup/startup_stm32f103c8tx.o
- .debug_str     0x0008221a    0x7d6d5 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
- .debug_str     0x0008221a    0x7d7aa ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.o
- .debug_str     0x0008221a    0x7d621 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
- .debug_str     0x0008221a    0x7d328 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
- .debug_str     0x0008221a    0x7d3d1 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
- .debug_str     0x0008221a    0x80a2c ./Modules/Src/Can_Bx.o
- .debug_str     0x0008221a    0x808a9 ./Modules/Src/Can_Message.o
- .debug_str     0x0008221a    0x8076b ./Modules/Src/Launching.o
- .debug_str     0x0008221a    0x7d077 ./Modules/Src/Node_Id.o
+.debug_str      0x00000000    0x82296
+ .debug_str     0x00000000    0x82296 ./Core/Src/main.o
+                              0x7d87e (size before relaxing)
+ .debug_str     0x00082296    0x7d603 ./Core/Src/stm32f1xx_hal_msp.o
+ .debug_str     0x00082296    0x7d2da ./Core/Src/stm32f1xx_it.o
+ .debug_str     0x00082296    0x7cfa2 ./Core/Src/system_stm32f1xx.o
+ .debug_str     0x00082296       0x88 ./Core/Startup/startup_stm32f103c8tx.o
+ .debug_str     0x00082296    0x7d6d5 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.o
+ .debug_str     0x00082296    0x7d7aa ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.o
+ .debug_str     0x00082296    0x7d621 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.o
+ .debug_str     0x00082296    0x7d328 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
+ .debug_str     0x00082296    0x7d3d1 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
+ .debug_str     0x00082296    0x80a2c ./Modules/Src/Can_Bx.o
+ .debug_str     0x00082296    0x8092b ./Modules/Src/Can_Message.o
+ .debug_str     0x00082296    0x807af ./Modules/Src/Launching.o
+ .debug_str     0x00082296    0x7d077 ./Modules/Src/Node_Id.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/main.o
@@ -3242,7 +3243,7 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .comment       0x00000043       0x44 ./Modules/Src/Launching.o
  .comment       0x00000043       0x44 ./Modules/Src/Node_Id.o
 
-.debug_frame    0x00000000     0x18cc
+.debug_frame    0x00000000     0x18a4
  .debug_frame   0x00000000       0xa8 ./Core/Src/main.o
  .debug_frame   0x000000a8       0x80 ./Core/Src/stm32f1xx_hal_msp.o
  .debug_frame   0x00000128      0x158 ./Core/Src/stm32f1xx_it.o
@@ -3253,12 +3254,12 @@ LOAD D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.i
  .debug_frame   0x00000fd4      0x14c ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.o
  .debug_frame   0x00001120      0x218 ./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.o
  .debug_frame   0x00001338      0x1d0 ./Modules/Src/Can_Bx.o
- .debug_frame   0x00001508      0x1ec ./Modules/Src/Can_Message.o
- .debug_frame   0x000016f4      0x118 ./Modules/Src/Launching.o
- .debug_frame   0x0000180c       0x4c ./Modules/Src/Node_Id.o
- .debug_frame   0x00001858       0x20 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
- .debug_frame   0x00001878       0x2c D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
- .debug_frame   0x000018a4       0x28 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x00001508      0x1c4 ./Modules/Src/Can_Message.o
+ .debug_frame   0x000016cc      0x118 ./Modules/Src/Launching.o
+ .debug_frame   0x000017e4       0x4c ./Modules/Src/Node_Id.o
+ .debug_frame   0x00001830       0x20 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x00001850       0x2c D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-init.o)
+ .debug_frame   0x0000187c       0x28 D:/Stm32CubeIde/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libc_nano.a(libc_a-memcpy-stub.o)
 
 .debug_line_str
                 0x00000000       0x6c

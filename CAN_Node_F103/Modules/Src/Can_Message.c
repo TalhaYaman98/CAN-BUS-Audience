@@ -10,8 +10,7 @@ static void ParseBroadcastMessage(const can_frame_t *f);
 static void SendPingReply(const can_frame_t *f);
 static uint32_t MakeTxId(uint8_t prio, uint8_t pgn, uint8_t dest);
 static uint8_t  IsPeerAddress(uint8_t address);
-static void     PutU16(uint8_t *p, uint16_t v);
-static void     PutU32(uint8_t *p, uint32_t v);
+static uint8_t  HeartbeatFlags(void);
 
 
 void CAN_MessageInit(void){
@@ -38,17 +37,15 @@ static uint8_t IsPeerAddress(uint8_t address){
 }
 
 
-static void PutU16(uint8_t *p, uint16_t v){
-    p[0] = (uint8_t)(v & 0xFFU);
-    p[1] = (uint8_t)((v >> 8) & 0xFFU);
-}
+static uint8_t HeartbeatFlags(void){
+    uint8_t flags = 0;
 
+    if (node.comm.peer_alive)                               flags |= HB_FLAG_PEER_ALIVE;
+    if (node.config.led_mode != LED_MODE_AUTO)              flags |= HB_FLAG_LED_MANUAL;
+    if ((node.comm.tec >= 96U) || (node.comm.rec >= 96U))   flags |= HB_FLAG_CAN_WARNING;
+    if (node.comm.bus_off)                                  flags |= HB_FLAG_BUS_OFF;
 
-static void PutU32(uint8_t *p, uint32_t v){
-    p[0] = (uint8_t)(v & 0xFFU);
-    p[1] = (uint8_t)((v >> 8)  & 0xFFU);
-    p[2] = (uint8_t)((v >> 16) & 0xFFU);
-    p[3] = (uint8_t)((v >> 24) & 0xFFU);
+    return flags;
 }
 
 
@@ -78,11 +75,11 @@ static void ParseP2PMessage(const can_frame_t *f){
             break;
 
         case PGN_SET_PERIOD:
-            if (f->dlc < 2U){
+            if (f->dlc < 1U){
                 CAN_SendACK(PGN_SET_PERIOD, ACK_ERR_WRONG_PARAM);
                 break;
             }
-            period = (uint16_t)(f->data[0] | ((uint16_t)f->data[1] << 8));
+            period = (uint16_t)((uint16_t)f->data[0] * LAUNCH_HB_UNIT_MS);   // 10 ms birim
 
             if ((period < LAUNCH_HB_MIN_MS) || (period > LAUNCH_HB_MAX_MS)){
                 CAN_SendACK(PGN_SET_PERIOD, ACK_ERR_WRONG_PARAM);
@@ -121,7 +118,7 @@ static void ParseBroadcastMessage(const can_frame_t *f){
 
         case PGN_HEARTBEAT:
             if (f->dlc >= HB_LEN){
-                node.comm.peer_counter = f->data[HB_IDX_COUNTER];   // LSB first -> düşük byte
+                node.comm.peer_counter = f->data[HB_IDX_COUNTER];
             }
             node.comm.peer_last_tick = HAL_GetTick();
             node.comm.peer_seen      = 1;
@@ -143,21 +140,18 @@ static void ParseBroadcastMessage(const can_frame_t *f){
 /* --- Gönderim fonksiyonları ------------------------------------------- */
 
 void CAN_SendACK(uint8_t pgn, uint8_t status){
-    uint8_t p[2];
+    uint8_t p[ACK_LEN];
     p[0] = pgn;                                         // Hangi komuta cevap
     p[1] = status;                                      // Gerçek sonuç
 
-    CAN_Post(MakeTxId(CAN_PRIO_NORMAL, PGN_ACKNOWLEDGE, NODE_HOST_ADDR), p, 2U);
+    CAN_Post(MakeTxId(CAN_PRIO_NORMAL, PGN_ACKNOWLEDGE, NODE_HOST_ADDR), p, ACK_LEN);
 }
 
 
-/*
- *  Ping cevabı: [0] düğüm sırası, [1..] gelen payload aynen.
- *  Gelen 8 byte ise son byte sığmaz ve düşer.
- */
+/* Ping cevabı: [0] düğüm no, [1..4] gelen payload aynen (fazlası kesilir) */
 static void SendPingReply(const can_frame_t *f){
-    uint8_t p[8];
-    uint8_t len = (f->dlc > 7U) ? 7U : f->dlc;
+    uint8_t p[CAN_MSG_MAX_LEN];
+    uint8_t len = (f->dlc > PING_ECHO_MAX) ? PING_ECHO_MAX : f->dlc;
 
     p[0] = node.id.node_index;
     if (len > 0U){
@@ -169,42 +163,45 @@ static void SendPingReply(const can_frame_t *f){
 
 
 /*
- *  Heartbeat: hem canlılık hem kayıp tespiti.
- *  Sayaç ardışıklığı kopuyorsa hatta frame kaybı var demektir.
+ *  Heartbeat: canlılık + kayıp tespiti.
+ *  [1] sayaç 00..FF dolanır; ardışıklık kopuyorsa hatta frame kaybı var demektir.
  */
 void CAN_SendHeartbeat(void){
     uint8_t p[HB_LEN];
 
     node.comm.tx_counter++;
 
-    p[HB_IDX_INDEX] = node.id.node_index;
-    PutU32(&p[HB_IDX_COUNTER], node.comm.tx_counter);
-    p[HB_IDX_PEER]  = node.comm.peer_counter;
-    PutU16(&p[HB_IDX_RX], node.comm.rx_total);
+    p[HB_IDX_INDEX]   = node.id.node_index;
+    p[HB_IDX_COUNTER] = node.comm.tx_counter;
+    p[HB_IDX_PEER]    = node.comm.peer_counter;
+    p[HB_IDX_FLAGS]   = HeartbeatFlags();
 
     CAN_Post(MakeTxId(CAN_PRIO_NORMAL, PGN_HEARTBEAT, 0U), p, HB_LEN);
 }
 
 
+/* Uptime: saniye, MSB önce; FFFF'de durur */
 void CAN_SendUptime(void){
-    uint8_t p[UPTIME_LEN];
+    uint8_t  p[UPTIME_LEN];
+    uint32_t sec = HAL_GetTick() / 1000U;
 
-    PutU32(p, HAL_GetTick() / 1000U);
+    if (sec > 0xFFFFU) sec = 0xFFFFU;
+
+    p[0] = (uint8_t)((sec >> 8) & 0xFFU);
+    p[1] = (uint8_t)(sec & 0xFFU);
 
     CAN_Post(MakeTxId(CAN_PRIO_NORMAL, PGN_UPTIME, 0U), p, UPTIME_LEN);
 }
 
 
 void CAN_SendInfo(void){
-    uint8_t  p[INF_LEN];
-    uint32_t uptime = HAL_GetTick() / 1000U;
+    uint8_t p[INF_LEN];
 
-    p[INF_IDX_INDEX] = node.id.node_index;
-    p[INF_IDX_HW]    = node.id.hw_version;
-    p[INF_IDX_SW]    = node.id.sw_version;
-    PutU16(&p[INF_IDX_PERIOD], node.config.hb_period_ms);
-    p[INF_IDX_LED]   = node.config.led_mode;
-    PutU16(&p[INF_IDX_UPTIME], (uint16_t)((uptime > 0xFFFFU) ? 0xFFFFU : uptime));
+    p[INF_IDX_INDEX]  = node.id.node_index;
+    p[INF_IDX_HW]     = node.id.hw_version;
+    p[INF_IDX_SW]     = node.id.sw_version;
+    p[INF_IDX_PERIOD] = (uint8_t)(node.config.hb_period_ms / LAUNCH_HB_UNIT_MS);
+    p[INF_IDX_LED]    = node.config.led_mode;
 
     CAN_Post(MakeTxId(CAN_PRIO_NORMAL, PGN_INFO, 0U), p, INF_LEN);
 }

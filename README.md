@@ -225,24 +225,54 @@ değiştirilmelidir (ör. 16 → 125 kbit/s).
 
 ### 6.2 Yayınlanan mesajlar
 
-| PGN | Mesaj | Örnek ID (Düğüm 1) | Payload |
-|---|---|---|---|
-| `0xD0` | Heartbeat | `1CD00061` | [0] düğüm no, [1-4] sayaç (LSB first), [5] karşı düğümün son sayacı, [6-7] toplam alınan frame |
-| `0xD1` | Uptime (2 s) | `1CD10061` | [0-3] saniye (LSB first) |
-| `0xD2` | Ping cevabı | `1CD20061` | [0] düğüm no, [1..] gelen payload |
-| `0xD9` | Bilgi cevabı | `1CD90061` | [0] düğüm no, [1] HW, [2] SW, [3-4] periyot ms, [5] LED modu, [6-7] uptime |
-| `0x12` | ACK | `1C120261` | [0] komutun PGN'i, [1] sonuç (`41` OK, `E2` parametre hatası, `E4` bilinmeyen komut) |
+Her mesaj **en fazla 5 byte**'tır ve monitörün OLED satırına tam sığar. Her byte tek bir anlam taşır;
+çok byte'lı değerler **MSB önce** gönderilir (hex'e bakınca sayı doğrudan okunur).
 
-Heartbeat'teki [5] alanı iki düğümün birbirini duyduğunu gösterir.
+| PGN | Mesaj | Periyot | Byte | Payload |
+|---|---|---|---|---|
+| `0xD0` | Heartbeat | 500 / 700 ms | 4 | `[0]` düğüm no · `[1]` sayaç (00..FF) · `[2]` karşı düğümün son sayacı · `[3]` durum bayrakları |
+| `0xD1` | Uptime | 2 s | 2 | `[0-1]` çalışma süresi, saniye (FFFF'de durur) |
+| `0xD2` | Ping cevabı | ping ile | 1..5 | `[0]` düğüm no · `[1..4]` ping ile gelen veri aynen |
+| `0xD9` | Bilgi | sorgu ile | 5 | `[0]` düğüm no · `[1]` HW · `[2]` SW · `[3]` periyot ×10 ms · `[4]` LED modu |
+| `0x12` | ACK | komut ile | 2 | `[0]` komutun PGN'i · `[1]` sonuç: `41` OK, `E2` parametre hatası, `E4` bilinmeyen komut |
+
+**Heartbeat durum bayrakları (`[3]`):**
+
+| Bit | Değer | Anlamı |
+|---|---|---|
+| 0 | `01` | Karşı düğüm son 2 s içinde duyuldu |
+| 1 | `02` | LED PC'den elle ayarlandı |
+| 2 | `04` | CAN hata uyarısı (TEC veya REC ≥ 96) |
+| 3 | `08` | Bus-off |
+
+**Örnek okuma** (monitör ekranı):
+
+```
+<1CD00061 012A2901    Düğüm 1 · sayaç 2A · Düğüm 2'den son duyduğu sayaç 29 · karşı düğüm duyuluyor
+<1CD00062 022A2A01    Düğüm 2 · sayaç 2A · Düğüm 1'den son duyduğu sayaç 2A · karşı düğüm duyuluyor
+<1CD10061 0123        Düğüm 1 · 0x0123 = 291 saniyedir çalışıyor
+<1CD90061 0101023200  Düğüm 1 · HW 01 · SW 02 · periyot 0x32 = 50 × 10 ms = 500 ms · LED otomatik
+```
+
+Bir düğümün `[1]` sayacı ile karşı düğümün `[2]` alanı birbirini izliyorsa iki düğüm birbirini duyuyor demektir.
 
 ### 6.3 PC'den komutlar (kanal normal modda: `C` → `S6` → `O`)
+
+| PGN | Komut | Payload |
+|---|---|---|
+| `0x80` | Ping | 0..4 byte, aynen geri gelir |
+| `0x81` | Heartbeat periyodu | `[0]` 10 ms birim, `05`..`FF` (50..2550 ms) |
+| `0x82` | LED modu | `[0]` `00` otomatik, `01` yanık, `02` sönük |
+| `0x89` | Bilgi sorgusu | yok |
 
 | Gönder | Anlamı | Cevap |
 |---|---|---|
 | `T1C8061023AABBCC` | Düğüm 1'e ping | `T1CD20061401AABBCC` |
-| `T1C81620226400` | Düğüm 2 heartbeat periyodu = 100 ms | `T1C12026228141` |
-| `T1C826102101` | Düğüm 1 LED sürekli yanık (0 otomatik, 1 yanık, 2 sönük) | `T1C12026128241` |
-| `T1C8961020` | Düğüm 1 bilgi sorgusu | `T1CD900618…` |
+| `T1C81620210A` | Düğüm 2 heartbeat periyodu = 0x0A × 10 = 100 ms | `T1C12026228141` |
+| `T1C816202146` | Düğüm 2 heartbeat periyodu = 0x46 × 10 = 700 ms | `T1C12026228141` |
+| `T1C826102101` | Düğüm 1 LED sürekli yanık | `T1C12026128241` |
+| `T1C826102100` | Düğüm 1 LED otomatik | `T1C12026128241` |
+| `T1C8961020` | Düğüm 1 bilgi sorgusu | `T1CD9006150101023200` |
 
 ### 6.4 LED (PC13)
 
@@ -254,7 +284,50 @@ Heartbeat'teki [5] alanı iki düğümün birbirini duyduğunu gösterir.
 
 ---
 
-## 7. Yazılım Yükleme
+## 7. Docklight Projesi
+
+`Docklight/CAN_USB_SLCAN.ptp` — tüm komutlar hazır sequence olarak tanımlıdır (HEX, sonunda `0D`).
+Docklight'ta **File → Open Project** ile açın, **Tools → Project Settings**'ten COM portu seçin:
+
+| Cihaz | COM port | Baud |
+|---|---|---|
+| CAN_USB_F407 | Discovery micro-USB'nin sanal COM portu | önemsiz |
+| CAN_Monitor_F103C6 | USB-TTL çeviricinin COM portu | **115200 8N1** |
+
+Gelen frame'leri okumak için iletişim penceresinde **ASCII** görünümünü seçin.
+
+| # | Sequence | Gönderilen | Not |
+|---|---|---|---|
+| 0 | C kapat | `C` | |
+| 1 | S6 500k | `S6` | |
+| 2 | L dinle | `L` | |
+| 3 | O normal | `O` | Düğümlere komut göndermek için gerekli |
+| 4 | F durum | `F` | |
+| 5 | V versiyon | `V` | |
+| 6 | D1 ping | `T1C8061023AABBCC` | |
+| 7 | D2 ping | `T1C8062023AABBCC` | |
+| 8 | D2 periyot 100ms | `T1C81620210A` | |
+| 9 | D2 periyot 700ms | `T1C816202146` | Varsayılana dönüş |
+| 10 | D1 LED yanik | `T1C826102101` | |
+| 11 | D1 LED otomatik | `T1C826102100` | |
+| 12 | D1 bilgi | `T1C8961020` | |
+| 13 | D2 bilgi | `T1C8962020` | |
+| 14 | A oto tarama | `A` | Sadece monitör |
+| 15 | N seri no | `N` | |
+| 16 | D1 periyot 500ms | `T1C816102132` | Varsayılana dönüş |
+| 17 | D2 LED yanik | `T1C826202101` | |
+| 18 | D2 LED otomatik | `T1C826202100` | |
+
+**Tipik kullanım:**
+- F407 ile dinleme: `C` → `S6` → `L`
+- F407 ile komut gönderme: `C` → `S6` → `O` → komut sequence'ı
+- Monitör: açılışta kendisi dinlemeye başlar; komut göndermek için `C` → `S6` → `O`, sonra otomatik moda dönmek için `A`
+
+> Docklight'ın değerlendirme (Eval) sürümü projeyi **kaydedemez**, ama hazır `.ptp` dosyasını açabilir.
+
+---
+
+## 8. Yazılım Yükleme
 
 CubeIDE'den ya da STM32CubeProgrammer CLI ile:
 
@@ -268,11 +341,11 @@ F407 = `0x413`, F103C8 = `0x410`, F103C6 = `0x412`.
 
 ---
 
-## 8. Sorun Giderme
+## 9. Sorun Giderme
 
 | Belirti | Sebep / Çözüm |
 |---|---|
-| Komutlara cevap yok | Komut sonunda CR yok; komutları HEX (`… 0D`) olarak gönderin. |
+| Komutlara cevap yok | Komut sonunda CR yok; komutları HEX (`… 0D`) olarak gönderin (hazır Docklight projesi bölüm 7'de). |
 | F407'nin COM portu görünmüyor | Discovery'nin micro-USB'si takılı değil (mini-USB sadece ST-Link'tir). |
 | Kart resetlenince COM portta I/O hatası | Terminal programında bağlantıyı kapatıp yeniden açın. |
 | Kanal açık ama frame yok, `F` → `F24` / `FA4` | Hatta geçerli trafik yok: transceiver beslemesi, CAN_H/CAN_L, 120 Ω, ortak GND. |
